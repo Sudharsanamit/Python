@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato-like App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"/>
+    <style>
+        /* Cool animated gradient background */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            transition: background 0.4s;
+        }
+        @keyframes gradientBG {
+            0%,100% { background-position: 0% 50%; }
+            50%     { background-position: 100% 50%; }
+        }
+
+        header {
+            background: rgba(229,75,75,0.95);
+            color: white;
+            padding: 30px 20px 20px 20px;
+            text-align: center;
+            border-radius: 0 0 60px 60px / 0 0 20px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.10);
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 48px;
+            font-family: 'Shadows Into Light', cursive;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+            max-width: 700px;
+            margin: 30px auto 90px auto;
+            background: rgba(255,255,255,0.87);
+            border-radius: 18px;
+            box-shadow: 0 4px 48px 2px rgba(229,75,75,.09);
+            padding: 35px 45px 45px 45px;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(30px);} to { opacity:1; } }
+
+        h2 {
+            margin-top: 0;
+            color: #e54b4b;
+            font-weight: 700;
+            font-size: 2.1em;
+            text-shadow: 1px 2px 20px #fff6;
+            letter-spacing: 1.5px;
+        }
+
+        .dish-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px 36px;
+            margin-bottom: 25px;
+        }
+
+        .dish-item {
+            background: linear-gradient(120deg, #ffe7c6 80%, #fff .2%);
+            border: 2.5px solid #fa709a59;
+            padding: 18px 12px 24px 12px;
+            width: 220px;
+            text-align: center;
+            margin-bottom: 4px;
+            border-radius: 20px;
+            box-shadow: 0 3px 22px #e54b4b22;
+            transition: transform 0.23s, box-shadow 0.25s;
+            position: relative;
+        }
+        .dish-item:hover {
+            transform: scale(1.045) translateY(-4px) rotate(-1deg);
+            box-shadow: 0 10px 32px 4px #fa709a26, 0 2px 14px #e54b4b25;
+            border: 2.5px solid #e54b4b;
+            z-index: 3;
+        }
+        .dish-item h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.25em;
+            color: #e54b4b;
+            letter-spacing: 1.1px;
+        }
+        .dish-item:after {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: 15px; left: 60px; right: 60px;
+            height: 5px; border-radius: 40px;
+            background: linear-gradient(90deg, #ffeba7a2 0%, #e54b4b6d 120%);
+            box-shadow: 0 0 8px 2px #fa709a3f;
+            opacity: 0.55;
+        }
+
+        .dish-item button {
+            background: linear-gradient(90deg, #fa709a 45%, #e54b4b 100%);
+            color: white;
+            font-weight: 700;
+            padding: 11px 28px;
+            border: none;
+            cursor: pointer;
+            border-radius: 40px;
+            box-shadow: 0 2px 10px #e54b4b3b;
+            margin-top: 10px;
+            font-size: 1em;
+            transition: background 0.2s,box-shadow 0.2s,transform .13s;
+            letter-spacing: 1px;
+            outline: none;
+            position: relative;
+            z-index: 2;
+        }
+        .dish-item button:hover {
+            background: linear-gradient(90deg, #fee140 0%, #fa709a 100%);
+            color: #e54b4b;
+            box-shadow: 0 8px 14px #fa709a2e;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Cart style */
+        .cart {
+            margin-top: 34px;
+            background: linear-gradient(95deg, #fff4, #ffe2e2 88%);
+            border-radius: 14px;
+            box-shadow: 0 2px 16px #fa709a0f;
+            padding: 24px 28px 24px 28px;
+            width: 100%;
+            position: relative;
+            min-height: 120px;
+            animation: popCart 1s cubic-bezier(.6,1.2,.36,1) 0.2s both;
+        }
+        @keyframes popCart {
+            from {
+                transform: scale(.97) translateY(18px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .cart h3 {
+            margin: 0 0 12px 0;
+            color: #e54b4b;
+            font-size: 1.2em;
+            letter-spacing: 1.1px;
+        }
+        #cart-list {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+            min-height: 28px;
+        }
+        .cart-item {
+            padding: 8px 24px;
+            margin-bottom: 10px;
+            background: #fff9;
+            border-radius: 7px;
+            box-shadow: 0 0 8px #e54b4b08;
+            border-left: 5px solid #fa709a80;
+            font-size: 1.06em;
+            font-weight: 500;
+            color: #e54b4b;
+            position: relative;
+            animation: fadeInCartItem 0.4s;
+        }
+        @keyframes fadeInCartItem { from { opacity:0; margin-left:-36px;} to{opacity:1;margin-left:0;}}
+
+        /* Remove cart item button (future expansion) */
+        .remove-cart-item {
+            float: right;
+            cursor: pointer;
+            color: #fa709a;
+        }
+        .remove-cart-item:hover {
+            color: #e54b4b;
+        }
+
+        label {
+            font-weight: 500;
+            color: #e54b4b;
+            font-size: 1em;
+        }
+
+        #address {
+            font-size: 1em;
+            border-radius: 6px;
+            border: 1.2px solid #e54b4b31;
+            padding: 10px 16px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            outline: none;
+            width: 90%;
+            transition: border .19s, box-shadow .17s;
+            box-shadow: 0 1px 4px #fa709a10;
+        }
+        #address:focus {
+            border: 2px solid #fa709a;
+            box-shadow: 0 0 4px 1.5px #fee14088;
+        }
+
+        .button {
+            background: linear-gradient(90deg, #e54b4b 5%, #fa709a 85%);
+            color: white;
+            font-size: 1.04em;
+            padding: 11px 34px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: .5px;
+            box-shadow: 0 2px 13px #fa709a36;
+            transition: background .13s, color .13s,box-shadow 0.15s,transform .08s;
+        }
+        .button:hover {
+            background: linear-gradient(90deg, #fee140 0%, #fa709a 100%);
+            color: #e54b4b;
+            box-shadow: 0 8px 16px #fa709a2e;
+            transform: scale(1.07) translateY(-2px);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #e54b4b 40%, #fa709a 100%);
+            color: white;
+            text-align: center;
+            padding: 13px;
+            position: fixed;
+            width: 100%;
+            left: 0;
+            bottom: 0;
+            box-shadow: 0 -2px 14px #e54b4b2c;
+            letter-spacing: 1px;
+            font-size: 1em;
+            z-index: 999;
+            user-select: none;
+        }
+
+        /* Decorative elements */
+        .dish-item:before {
+            content: "🍽️";
+            font-size: 1.35em;
+            position: absolute;
+            top: 14px;
+            left: 22px;
+            opacity: 0.62;
+            transition: opacity .23s;
+            pointer-events: none;
+        }
+        .dish-item:hover:before {
+            opacity: 1;
+            filter: brightness(1.22) drop-shadow(0 0 5px #fa709a99);
+        }
+        .dish-item:nth-child(2):before { content: "🥗"; }
+        .dish-item:nth-child(3):before { content: "🍗"; }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container { padding: 20px 6vw; }
+            .dish-list { gap: 25px 20px;}
+            .dish-item { width: 175px; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 14px 2vw;}
+            h2 { font-size: 1.45em;}
+            .dish-list { gap: 18px 7px;}
+            .dish-item { font-size: .97em; width: 88vw; max-width: 350px; min-width: 130px;}
+            .cart { padding: 12px;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to the Zomato-like App</h1>
+    </header>
+
+    <div class="container">
+        <h2>Order Your Favorite Dishes!</h2>
+        <!-- List of dishes -->
+        <div class="dish-list">
+            <div class="dish-item">
+                <h3>Biriyani</h3>
+                <button class="add-to-cart" data-item="Biriyani" data-price="150">
+                    <i class="fa fa-plus-circle"></i> Add to Cart
+                </button>
+            </div>
+            <div class="dish-item">
+                <h3>Paneer</h3>
+                <button class="add-to-cart" data-item="Paneer" data-price="100">
+                    <i class="fa fa-plus-circle"></i> Add to Cart
+                </button>
+            </div>
+            <div class="dish-item">
+                <h3>Butter Chicken</h3>
+                <button class="add-to-cart" data-item="Butter Chicken" data-price="200">
+                    <i class="fa fa-plus-circle"></i> Add to Cart
+                </button>
+            </div>
+            <!-- Add more dishes here -->
+        </div>
+
+        <!-- Cart Section -->
+        <div class="cart">
+            <h3>Your Cart:</h3>
+            <ul id="cart-list">
+                <!-- Cart items will be dynamically added here -->
+            </ul>
+            <br>
+            <label for="address"><i class="fa fa-map-marker-alt"></i> Delivery Address:</label><br>
+            <input type="text" id="address" placeholder="Enter your address" required><br><br>
+            <button onclick="placeOrder()" class="button">
+                <i class="fa fa-paper-plane"></i> Place Order
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        Made with <span style="color:#fee140; font-size:1.25em;">&#10084;</span> for Foodies
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Add item to cart
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function () {
+                const itemName = this.getAttribute('data-item');
+                const itemPrice = this.getAttribute('data-price');
+
+                // Check if item is already in cart
+                const existingItem = cart.find(item => item.name === itemName);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ name: itemName, price: itemPrice, quantity: 1 });
+                }
+                updateCart();
+                showItemAdded(itemName);
+            });
+        });
+
+        // Animated feedback when item added
+        function showItemAdded(item) {
+            const banner = document.createElement('div');
+            banner.textContent = `${item} added to cart!`;
+            banner.style.position = 'fixed';
+            banner.style.bottom = '80px';
+            banner.style.right = '30px';
+            banner.style.background = 'linear-gradient(93deg, #fa709a 60%, #fee140 110%)';
+            banner.style.color = '#fff';
+            banner.style.padding = '13px 44px';
+            banner.style.borderRadius = '29px';
+            banner.style.boxShadow = '0 1px 20px #fa709a3a';
+            banner.style.fontWeight = '700';
+            banner.style.fontSize = '1.08em';
+            banner.style.opacity = '0.93';
+            banner.style.zIndex = '2000';
+            banner.style.transition = 'all 0.6s';
+            document.body.appendChild(banner);
+            setTimeout(() => {
+                banner.style.transform = 'translateY(28px)';
+                banner.style.opacity = '0';
+            }, 800);
+            setTimeout(() => document.body.removeChild(banner), 1450);
+        }
+
+        // Update the cart UI
+        function updateCart() {
+            const cartList = document.getElementById('cart-list');
+            cartList.innerHTML = '';
+
+            cart.forEach(item => {
+                const cartItem = document.createElement('li');
+                cartItem.classList.add('cart-item');
+                cartItem.textContent = `${item.name} x${item.quantity} - ₹${item.price * item.quantity}`;
+                cartList.appendChild(cartItem);
+            });
+        }
+
+        // Place the order
+        function placeOrder() {
+            const address = document.getElementById('address').value;
+            if (cart.length === 0) {
+                alert('Please add items to your cart.');
+                return;
+            }
+            if (!address) {
+                alert('Please enter your delivery address.');
+                return;
+            }
+
+            // Send the order details to the backend (for now, just log the order)
+            const orderDetails = {
+                cart: cart,
+                address: address
+            };
+            //console.log('Order placed:', orderDetails);
+
+            // Send the order to Flask backend using fetch
+            fetch('/place_order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(orderDetails)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    showOrderPlaced();
+                    cart = [];
+                    updateCart();
+                    document.getElementById('address').value = '';
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Something went wrong!');
+            });
+        }
+        // Nice feedback for order placed!
+        function showOrderPlaced() {
+            const popup = document.createElement('div');
+            popup.innerHTML = '<i class="fa fa-check-circle" style="color:#fee140; font-size:2em;vertical-align:middle"></i> Order placed!';
+            popup.style.position = 'fixed';
+            popup.style.top = '33%';
+            popup.style.left = '50%';
+            popup.style.transform = 'translate(-50%, -50%)';
+            popup.style.background = 'linear-gradient(90deg, #e54b4b 10%, #fee140 100%)';
+            popup.style.padding = '2.2em 4.1em';
+            popup.style.borderRadius = '30px';
+            popup.style.boxShadow = '0 4px 24px #fa709a29';
+            popup.style.color = '#fff';
+            popup.style.fontWeight = '700';
+            popup.style.fontSize = '1.35em';
+            popup.style.zIndex = '9999';
+            popup.style.transition = 'opacity .7s';
+            document.body.appendChild(popup);
+            setTimeout(()=>popup.style.opacity='0', 900);
+            setTimeout(()=>document.body.removeChild(popup), 1700);
+        }
+    </script>
+</body>
+</html>
