@@ -35,3 +35,17 @@ for key, value in data.items():
 names = ['Raj', 'Kiran', 'Anu']
 for index, name in enumerate(names):
     print(index, name)
+
+'''------------------------'''
+
+for x in range(6):
+  if x == 3: break
+  print(x)
+else:
+  print("Finally finished!")
+
+#If the loop breaks, the else block is not executed.
+
+
+
+
